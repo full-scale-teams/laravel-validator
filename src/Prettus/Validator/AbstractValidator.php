@@ -140,7 +140,8 @@ abstract class AbstractValidator implements ValidatorInterface
     {
         $rules = $this->rules;
 
-        if (isset($this->rules[$action])) {
+        // A null action means "no per-action rules"; null is not a valid array offset on PHP 8.5.
+        if ($action !== null && isset($this->rules[$action])) {
             $rules = $this->rules[$action];
         }
 
